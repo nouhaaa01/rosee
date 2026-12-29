@@ -1,0 +1,66 @@
+[
+  {
+    "id": "brand-rosee",
+    "name": "Maison Rosée",
+    "country": "Maroc",
+    "status": "active",
+    "universe": "skincare",
+    "tagline": "Botanique d'Atlas & Rose de Dadès"
+  },
+  {
+    "id": "brand-velours",
+    "name": "Atelier Velours",
+    "country": "France",
+    "status": "active",
+    "universe": "makeup",
+    "tagline": "Haute Pigmentation & Texture Soie"
+  },
+  {
+    "id": "brand-botanica",
+    "name": "Kalaa Botanica",
+    "country": "Maroc",
+    "status": "active",
+    "universe": "skincare",
+    "tagline": "Distillation Lente à Froid"
+  },
+  {
+    "id": "brand-aurelia",
+    "name": "Aurélia Paris",
+    "country": "France",
+    "status": "active",
+    "universe": "makeup",
+    "tagline": "Éclat Architecturé & Or Liquide"
+  },
+  {
+    "id": "brand-aveline",
+    "name": "Aveline",
+    "country": "Italie",
+    "status": "active",
+    "universe": "makeup",
+    "tagline": "Poudres Pressées Artisanales"
+  },
+  {
+    "id": "brand-sauge",
+    "name": "Herbier Sauvage",
+    "country": "Suisse",
+    "status": "active",
+    "universe": "skincare",
+    "tagline": "Science Cellulaire Alpine"
+  },
+  {
+    "id": "brand-nocturne",
+    "name": "Maison Nocturne",
+    "country": "France",
+    "status": "active",
+    "universe": "makeup",
+    "tagline": "Rouges Profonds & Édition Limitée"
+  },
+  {
+    "id": "brand-oasis",
+    "name": "Nectar d'Oasis",
+    "country": "Maroc",
+    "status": "active",
+    "universe": "skincare",
+    "tagline": "Figuier de Barbarie & Néroli"
+  }
+]

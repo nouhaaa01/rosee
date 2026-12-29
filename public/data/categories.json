@@ -1,0 +1,167 @@
+[
+  {
+    "id": "cat-serums",
+    "name": {
+      "fr": "Sérums Botaniques",
+      "ar": "سيرومات نباتية",
+      "en": "Botanical Serums"
+    },
+    "universe": "skincare",
+    "status": "active",
+    "description": {
+      "fr": "Concentrés cellulaires haute tolérance aux actifs marocains et alpins.",
+      "ar": "مركزات خلوية لطيفة بمكونات نباتية مغربية وألبية.",
+      "en": "High-tolerance cellular concentrates crafted with botanical actives."
+    }
+  },
+  {
+    "id": "cat-creams",
+    "name": {
+      "fr": "Crèmes & Baumes",
+      "ar": "كريمات وبلسم",
+      "en": "Creams & Balms"
+    },
+    "universe": "skincare",
+    "status": "active",
+    "description": {
+      "fr": "Émulsions veloutées réparatrices de la barrière cutanée.",
+      "ar": "مستحلبات مخملية مرممة لحاجز البشرة.",
+      "en": "Velvety emulsions designed to restore the skin barrier."
+    }
+  },
+  {
+    "id": "cat-cleansers",
+    "name": {
+      "fr": "Nettoyants & Lotions",
+      "ar": "منظفات ولوشن",
+      "en": "Cleansers & Tonics"
+    },
+    "universe": "skincare",
+    "status": "active",
+    "description": {
+      "fr": "Gestes purs de démaquillage et d'équilibre physiologique.",
+      "ar": "عناية نقية لتنظيف البشرة وتوازنها الطبيعي.",
+      "en": "Pure cleansing rituals that preserve physiological balance."
+    }
+  },
+  {
+    "id": "cat-masks",
+    "name": {
+      "fr": "Masques & Soins Nuit",
+      "ar": "أقنعة وعناية ليلية",
+      "en": "Masks & Night Care"
+    },
+    "universe": "skincare",
+    "status": "active",
+    "description": {
+      "fr": "Cures intensives nocturnes à l'eau de rose de Dadès.",
+      "ar": "علاجات ليلية مكثفة بماء ورد دادس.",
+      "en": "Overnight intensive treatments infused with Dades rose hydrosol."
+    }
+  },
+  {
+    "id": "cat-lips",
+    "name": {
+      "fr": "Rouges & Huiles Lèvres",
+      "ar": "أحمر وزيوت الشفاه",
+      "en": "Lipsticks & Lip Oils"
+    },
+    "universe": "makeup",
+    "status": "active",
+    "description": {
+      "fr": "Pigments haute couture au fini velours ou cristal.",
+      "ar": "أصباغ فاخرة بلمسة مخملية أو كريستالية.",
+      "en": "Haute couture pigments in velvet matte or crystal gloss finishes."
+    }
+  },
+  {
+    "id": "cat-complexion",
+    "name": {
+      "fr": "Teint & Lumière",
+      "ar": "البشرة والإشراقة",
+      "en": "Complexion & Glow"
+    },
+    "universe": "makeup",
+    "status": "active",
+    "description": {
+      "fr": "Voiles aériens, blushs soyeux et élixirs réflecteurs de lumière.",
+      "ar": "إشراقة خفيفة وأحمر خدود حريري وإكسير مضيء.",
+      "en": "Weightless skin tints, silk blushes, and light-reflecting elixirs."
+    }
+  },
+  {
+    "id": "cat-eyes",
+    "name": {
+      "fr": "Regard Sculpté",
+      "ar": "مكياج العيون",
+      "en": "Sculpted Eyes"
+    },
+    "universe": "makeup",
+    "status": "active",
+    "description": {
+      "fr": "Palettes minérales, mascaras soin et khôls velours.",
+      "ar": "باليت معدنية وماسكارا مغذية وكحل مخملي.",
+      "en": "Mineral eyeshadow palettes, conditioning mascaras, and kohl."
+    }
+  },
+  {
+    "id": "cat-brushes",
+    "name": {
+      "fr": "Pinceaux & Rituels",
+      "ar": "فراشي وأدوات",
+      "en": "Brushes & Tools"
+    },
+    "universe": "makeup",
+    "status": "active",
+    "description": {
+      "fr": "Outils de précision taillés à la main en fibres synthétiques douces.",
+      "ar": "أدوات دقيقة مصنوعة يدوياً بألياف ناعمة.",
+      "en": "Hand-sculpted precision tools with ultra-soft vegan bristles."
+    }
+  },
+  {
+    "id": "cat-tools",
+    "name": {
+      "fr": "Outils de Soin & Massage",
+      "ar": "أدوات العناية والتدليك",
+      "en": "Skincare Tools & Sculptors"
+    },
+    "universe": "skincare",
+    "status": "active",
+    "description": {
+      "fr": "Pierres minérales taillées à la main pour le drainage lymphatique et l'éclat.",
+      "ar": "أحجار طبيعية منحوتة يدوياً لتدليك الوجه وتعزيز الإشراقة.",
+      "en": "Hand-carved mineral stones designed for lymphatic drainage and glow."
+    }
+  },
+  {
+    "id": "cat-fragrance",
+    "name": {
+      "fr": "Haute Parfumerie",
+      "ar": "العطور الفاخرة",
+      "en": "Haute Perfumery"
+    },
+    "universe": "makeup",
+    "status": "active",
+    "description": {
+      "fr": "Eaux de parfum ambrées et florales façonnées entre Grasse et l'Atlas.",
+      "ar": "عطور فاخرة بنفحات العنبر والورد بين غراس والأطلس.",
+      "en": "Amber and floral eaux de parfum crafted between Grasse and the Atlas."
+    }
+  },
+  {
+    "id": "cat-nails",
+    "name": {
+      "fr": "Ongles Couture",
+      "ar": "طلاء الأظافر الفاخر",
+      "en": "Couture Nails"
+    },
+    "universe": "makeup",
+    "status": "active",
+    "description": {
+      "fr": "Laques haute brillance bio-sourcées aux pigments intenses et longue tenue.",
+      "ar": "طلاء أظافر بلمعان فائق وألوان غنية طويلة الثبات.",
+      "en": "Bio-sourced high-gloss nail lacquers in deep couture pigments."
+    }
+  }
+]

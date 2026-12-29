@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   DESIGN SYSTEM ROSÉE — VARIABLES CSS DES DEUX UNIVERS & MODE SOMBRE
+   ============================================================================ */
+
+:root {
+  /* Typographie éditoriale */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: "Tajawal", "Manrope", sans-serif;
+
+  /* Easing luxe */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-universe: 800ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Palette par défaut : Univers Skincare (clair) */
+  --color-bg: #FBF5F1;
+  --color-surface: #F4EAE4;
+  --color-surface-elevated: #FFFFFF;
+  --color-text: #211819;
+  --color-text-muted: #6E5D5F;
+  --color-accent: #A9BCA8;
+  --color-accent-strong: #6F886E;
+  --color-secondary: #E8C4C0;
+  --color-border: rgba(33, 24, 25, 0.12);
+  --color-on-accent: #141B14;
+  --color-glass: rgba(251, 245, 241, 0.78);
+  --color-scrim: rgba(33, 24, 25, 0.48);
+  --color-danger: #B3123F;
+  --color-success: #4E7A51;
+}
+
+/* Univers Skincare en mode sombre */
+html.dark[data-universe="skincare"] {
+  --color-bg: #171413;
+  --color-surface: #211C1B;
+  --color-surface-elevated: #2A2422;
+  --color-text: #F6EFEA;
+  --color-text-muted: #BCAEA7;
+  --color-accent: #A9BCA8;
+  --color-accent-strong: #C2D4C1;
+  --color-secondary: #E8C4C0;
+  --color-border: rgba(246, 239, 234, 0.13);
+  --color-on-accent: #141A14;
+  --color-glass: rgba(23, 20, 19, 0.8);
+  --color-scrim: rgba(10, 8, 8, 0.65);
+}
+
+/* Univers Make-up (prune noire, rouge velours, champagne) */
+html[data-universe="makeup"] {
+  --color-bg: #1C0F14;
+  --color-surface: #27151C;
+  --color-surface-elevated: #331C25;
+  --color-text: #F9F1EC;
+  --color-text-muted: #CBB6BD;
+  --color-accent: #B3123F;
+  --color-accent-strong: #D92658;
+  --color-secondary: #D9B68C;
+  --color-border: rgba(217, 182, 140, 0.18);
+  --color-on-accent: #FFF8F5;
+  --color-glass: rgba(28, 15, 20, 0.8);
+  --color-scrim: rgba(12, 5, 8, 0.68);
+}
+
+/* Univers Make-up en mode clair/éditorial contrasté si bascule manuelle */
+html:not(.dark)[data-universe="makeup"] {
+  --color-bg: #1C0F14;
+  --color-surface: #27151C;
+  --color-surface-elevated: #331C25;
+  --color-text: #F9F1EC;
+  --color-text-muted: #CBB6BD;
+}
+
+/* Base HTML sémantique et fluide */
+html {
+  scroll-behavior: auto;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition:
+    background-color var(--transition-universe),
+    color var(--transition-universe),
+    border-color var(--transition-universe);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Support typographique et logique RTL pour l'arabe */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .font-display {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transitions douces sur les conteneurs thématisés */
+.theme-surface {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  transition:
+    background-color var(--transition-universe),
+    color var(--transition-universe),
+    border-color var(--transition-universe);
+}
+
+.theme-elevated {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  transition:
+    background-color var(--transition-universe),
+    color var(--transition-universe),
+    border-color var(--transition-universe);
+}
+
+/* Anneau de focus accessible */
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* Bande de marques infinie */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+html[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Curseur personnalisé actif uniquement sur pointeur fin (desktop) */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Respect strict de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
