@@ -1,7 +1,9 @@
 # Documentation Technique Complète — Projet **Rosée**
 
 > **Boutique de Luxe Skincare & Make-up avec Expérience 3D Interactive et Atelier d'Administration**  
-> Architecture front-end pure React 19 + Vite (JavaScript ES6+ uniquement, sans serveur back-end, avec persistance navigateur `localStorage` & `IndexedDB`).
+> Cette documentation décrit principalement l'architecture front-end initiale. Le dépôt actuel comprend aussi un serveur Express (`server.ts`, `server/beautyApi.ts`) et deux API REST. La boutique conserve ses données dans `localStorage`/`IndexedDB`; les écritures du catalogue API sont persistées séparément côté serveur en JSON.
+>
+> **Note de version :** certaines sections ci-dessous décrivent une version antérieure. Pour les commandes, les routes API et les limites actuelles, consulter aussi le [README](README.md) et le [guide d'oral](GUIDE_EXAMEN_ORAL_ROSEE.md).
 
 ---
 
@@ -29,10 +31,10 @@
 - **Skincare** (*Soin Botanique*) : esthétique claire et organique (crème `#FBF5F1`, rose poudré `#E8C4C0`, vert sauge `#A9BCA8`).
 - **Make-up** (*Haute Couleur*) : esthétique nocturne et veloutée (prune noire `#1C0F14`, rouge carmin `#B3123F`, or champagne `#D9B68C`).
 
-### Contraintes académiques respectées
-- **100 % JavaScript ES6+ (`.js` / `.jsx`)** : aucun fichier TypeScript dans le code applicatif.
-- **Zéro back-end** : aucune API distante, aucun serveur Node/Express en production, aucune base de données externe.
-- **Données initiales en JSON** chargées via `fetch()` et `async/await`, puis persistées localement dans `localStorage` et `IndexedDB` (pour les fichiers 3D binaires `.glb`).
+### Architecture actuelle
+- **Front-end React** principalement en JavaScript ES6+ (`.js` / `.jsx`), avec TypeScript pour le serveur Express (`server.ts`, `server/beautyApi.ts`).
+- **API Node/Express** pour les catalogues Make-up et Skincare, avec appels aux fournisseurs externes et persistance JSON distincte.
+- **Données initiales en JSON** chargées via `fetch()` et `async/await`; les collections de la boutique sont ensuite persistées dans `localStorage` et les fichiers `.glb` dans `IndexedDB`.
 - **HTML5 sémantique** (`<header>`, `<nav>`, `<main>`, `<section>`, `<aside>`, `<footer>`) et **CSS3** basé sur des variables personnalisées (`:root`), Flexbox et CSS Grid, enrichi avec Tailwind CSS v4.
 
 ---
@@ -61,13 +63,16 @@
 ├── package.json                         # Dépendances et scripts Vite
 ├── DOCUMENTATION_PROJET_ROSEE.md        # Présente documentation technique complète
 ├── public/
-│   ├── sw.js                            # Service Worker (mode hors-ligne Cache-First / Network-First)
+│   ├── sw.js                            # Service Worker (pré-cache puis réseau avec repli local)
 │   └── data/                            # Données JSON initiales (seed)
 │       ├── products.json                # 30+ produits reliés aux marques et catégories
 │       ├── categories.json              # Catégories Skincare & Make-up
 │       ├── brands.json                  # Marques partenaires avec pays et statut
 │       ├── clients.json                 # 30+ clientes avec ville et type de peau
 │       └── orders.json                  # 60+ commandes réparties sur 12 mois
+├── server.ts                            # Serveur Express, routes REST et intégration Vite
+├── server/
+│   └── beautyApi.ts                     # Validation, filtrage, catalogue et normalisation externe
 └── src/
     ├── main.jsx                         # Montage React + enregistrement du Service Worker
     ├── App.jsx                          # Routeur principal, Context Providers, gestion Lenis & Chrome
@@ -98,7 +103,7 @@
     │   │   ├── Navbar.jsx, Footer.jsx, CartDrawer.jsx, FlyToCartLayer.jsx
     │   │   ├── CustomCursor.jsx, Preloader.jsx, ProtectedRoute.jsx
     │   ├── storefront/                  # Composants de la boutique
-    │   │   ├── BrandMarquee.jsx, HeroShowcaseSlot.jsx, ProductCard.jsx
+    │   │   ├── BrandMarquee.jsx, ProductCard.jsx
     │   ├── three/                       # Architecture 3D WebGL
     │   │   ├── Viewer.jsx, Scene.jsx, ProductModel.jsx, StudioLights.jsx
     │   │   ├── Effects.jsx, fallbackModels.jsx, labelTexture.js
@@ -171,7 +176,7 @@ Chaque entité instancie un objet `new CrudRepository(storageKey, seedUrl)` :
 
 ### Orchestration dans `dataService.js`
 - `initializeStoreData()` exécute `Promise.all([...])` sur les 5 dépôts au démarrage de l'application (`App.jsx`), et synchronise automatiquement `modelType` et les visuels si `CURRENT_SEED_VERSION` évolue sans écraser les ajouts/commandes de l'utilisateur.
-- `resetAllStoreData()` réinitialise les 5 dépôts en parallèle depuis les JSON d'origine puis déclenche l'événement personnalisé `rosee:data-reset` écouté par toutes les pages admin.
+- `resetAllStoreData()` réinitialise les 5 dépôts en parallèle depuis les JSON d'origine. `AdminLayout.jsx` déclenche ensuite l'événement `rosee:data-reset`, écouté par les pages admin.
 
 ---
 
@@ -254,9 +259,7 @@ Dans `src/services/mediaStorage.js`, la gestion des fichiers importés depuis l'
 L'architecture 3D dans `src/components/three/` a été conçue pour fonctionner de manière fluide, stable avec React 19, et sans dépendre d'API externes :
 
 1. **Chargement paresseux (`React.lazy` + `Suspense`)** : `Viewer.jsx` n'est téléchargé que lorsque la scène devient nécessaire, avec une image éditoriale de secours (`fallbackImage`) pendant le chargement ou si WebGL est désactivé.
-2. **9 modèles procéduraux sur mesure (`ProductModel.jsx`)** fidèles aux produits du catalogue :
-   - *Skincare* : `serum` (flacon compte-gouttes en verre avec liquide teinté interne), `cream` (pot en verre dépoli + couvercle bambou/or), `cleanser` (flacon pompe), `oil` (flacon ambré), `mask` (tube souple serti).
-   - *Make-up* : `lipstick` (étui doré cannelé + raisin biseauté recolorable), `mascara` (tube laqué élancé), `foundation` (flacon verre carré + pompe), `palette` (boîtier ouvert à 4 fards irisés).
+2. **15 modèles procéduraux sur mesure (`fallbackModels.jsx`)** fidèles aux familles de produits : `serum`, `cream`, `pump`, `elixir`, `lipstick`, `palette`, `mascara`, `pencil`, `brush`, `tube`, `mist`, `guasha`, `perfume`, `compact` et `nailpolish`.
 3. **Support universel `.glb` / `.gltf` (`CustomGlbModel`)** :
    - Protégé par une `ModelErrorBoundary` avec `resetKey` sur l'URL résolue.
    - Normalise automatiquement l'échelle et centre le modèle importé grâce à `<Center>` / `Box3`.
@@ -314,8 +317,9 @@ Accessible uniquement aux comptes `admin` via `/admin`.
 - **Accessibilité** : attributs `aria-label`, `aria-expanded`, gestion du focus clavier (`:focus-visible`), fermeture des modales via `Escape`, et écoute stricte de `prefers-reduced-motion: reduce` (dans CSS et `ThemeContext.jsx`) pour désactiver Lenis, la rotation continue et les transitions lourdes si demandé par le système.
 - **Version allégée mobile** : `Scene.jsx` réduit la densité lumineuse et le post-traitement sur petits écrans ou appareils à faible DPR.
 - **Service Worker (`public/sw.js`)** enregistré dans `src/main.jsx` :
-  - Met en cache les ressources statiques de l'application (`Cache-First`) et les fichiers JSON initiaux (`Network-First` avec repli sur le cache en cas de coupure réseau).
-  - Permet de continuer à consulter la boutique et l'administration hors connexion, toutes les modifications restant sauvegardées dans `localStorage` et `IndexedDB`.
+  - Pré-cache la page et les JSON initiaux; pour les requêtes GET de même origine, tente le réseau puis utilise le cache en cas d'échec.
+  - Ignore les routes `/api/` et les fournisseurs externes; seules les ressources déjà en cache peuvent donc rester accessibles hors connexion.
+  - Les modifications boutique restent sauvegardées dans `localStorage` et les modèles 3D dans `IndexedDB`.
 
 ---
 

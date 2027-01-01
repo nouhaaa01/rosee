@@ -15,6 +15,7 @@ export const MOROCCO_CITIES_COORDS = {
 };
 
 function normalizeCityKey(city) {
+  // Rend les noms accentués et les variantes de casse comparables à la table de coordonnées.
   return String(city || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -24,9 +25,11 @@ function normalizeCityKey(city) {
 
 export function resolveCityCoordinates(cityName) {
   const key = normalizeCityKey(cityName);
+  // Les villes inconnues utilisent Casablanca pour garder une requête météo exploitable.
   return MOROCCO_CITIES_COORDS[key] || MOROCCO_CITIES_COORDS.casablanca;
 }
 
+/** Lit le cache météo par ville; un stockage illisible ne bloque pas la requête réseau. */
 function readWeatherCache() {
   try {
     const raw = localStorage.getItem(WEATHER_CACHE_KEY);
@@ -36,6 +39,7 @@ function readWeatherCache() {
   }
 }
 
+/** Persiste les réponses météo sans faire échouer l'affichage si le quota navigateur est atteint. */
 function writeWeatherCache(cacheMap) {
   try {
     localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cacheMap));
@@ -169,7 +173,7 @@ export function buildSkinAdviceList(weather) {
     });
   }
 
-  // Compléter pour toujours afficher exactement 2 conseils
+  // Complète les règles météo prioritaires avec des conseils neutres pour garder deux cartes.
   if (rules.length < 2) {
     rules.push({
       id: 'gentleRoutine',

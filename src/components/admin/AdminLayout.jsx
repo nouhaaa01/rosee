@@ -39,6 +39,7 @@ export function AdminLayout({ title, subtitle, actions = null, onDataReset, chil
     { to: '/admin/apis', icon: 'bi-braces-asterisk', label: t('admin.nav.apis') },
   ];
 
+  /** Recharge les seeds après confirmation et demande aux pages ouvertes de relire leurs dépôts. */
   const handleResetDemo = async () => {
     const confirmed = await confirmAction({
       title: t('admin.dialogs.confirmResetTitle'),

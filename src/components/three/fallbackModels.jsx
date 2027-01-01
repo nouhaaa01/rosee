@@ -4,8 +4,10 @@ import { useFrame } from '@react-three/fiber';
 import { MeshTransmissionMaterial } from '@react-three/drei';
 import { useProductLabelTexture } from './labelTexture.js';
 
+// Modèles cosmétiques construits en géométrie Three.js, utilisés quand aucun GLB valide n'est disponible.
 const SEGMENTS = 128;
 
+// Crée le contour d'une face de flacon avec des coins arrondis avant son extrusion 3D.
 function createRoundedRectShape(width, height, radius) {
   const shape = new THREE.Shape();
   const x = -width / 2;
@@ -24,6 +26,7 @@ function createRoundedRectShape(width, height, radius) {
   return shape;
 }
 
+// Dessine une face carrée aux coins biseautés pour les boîtiers et emballages rigides.
 function createChamferedSquareShape(size, chamfer) {
   const h = size / 2;
   const c = Math.min(chamfer, h * 0.6);

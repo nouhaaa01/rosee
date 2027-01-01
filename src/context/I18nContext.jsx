@@ -95,6 +95,7 @@ export function I18nProvider({ children }) {
   );
 }
 
+/** Lit la langue et les fonctions de traduction partagées par l'interface. */
 export function useI18n() {
   const ctx = useContext(I18nContext);
   if (!ctx) {

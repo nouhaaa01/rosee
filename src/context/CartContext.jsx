@@ -64,6 +64,7 @@ export function CartProvider({ children }) {
       );
       if (idx > -1) {
         const next = [...prev];
+        // Réutilise la ligne produit/teinte et empêche le panier de dépasser le stock connu.
         const nextQty = Math.min(product.stock, next[idx].qty + quantity);
         next[idx] = { ...next[idx], qty: nextQty };
         return next;
@@ -98,6 +99,7 @@ export function CartProvider({ children }) {
     return true;
   }, []);
 
+  /** Ajuste une quantité, la borne au stock disponible et retire la ligne si elle tombe à zéro. */
   const updateQuantity = useCallback((productId, shade, delta) => {
     setItems((prev) =>
       prev
@@ -112,17 +114,21 @@ export function CartProvider({ children }) {
     );
   }, []);
 
+  /** Identifie une ligne par produit et nuance pour ne pas retirer les autres variantes. */
   const removeFromCart = useCallback((productId, shade) => {
     setItems((prev) =>
       prev.filter((item) => !(item.productId === productId && item.shade === shade))
     );
   }, []);
 
+  /** Vide l'état du panier; l'effet de persistance supprime ensuite son contenu local. */
   const clearCart = useCallback(() => {
     setItems([]);
   }, []);
 
+  /** Bascule un favori et renvoie au composant l'action effectuée pour adapter son toast. */
   const toggleFavorite = useCallback((productId) => {
+    // Le booléen indique au composant appelant si ce clic ajoute ou retire le favori.
     let added = false;
     setFavorites((prev) => {
       if (prev.includes(productId)) {
@@ -173,7 +179,7 @@ export function CartProvider({ children }) {
           total: subtotal,
         });
 
-        // Décrémente le stock de chaque produit commandé
+        // Le panier et les stocks partagent les dépôts locaux : chaque ligne commande met le stock à jour.
         items.forEach((cartItem) => {
           const current = productsRepo.getById(cartItem.productId);
           if (current) {
@@ -220,6 +226,7 @@ export function CartProvider({ children }) {
   );
 }
 
+/** Lit le panier partagé et exige que le composant soit sous CartProvider. */
 export function useCart() {
   const ctx = useContext(CartContext);
   if (!ctx) {

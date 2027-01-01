@@ -63,6 +63,7 @@ export function ToastProvider({ children }) {
   );
 }
 
+/** Donne accès à la fonction de notification partagée. */
 export function useToast() {
   const ctx = useContext(ToastContext);
   if (!ctx) {

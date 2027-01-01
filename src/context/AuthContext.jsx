@@ -111,6 +111,7 @@ export function AuthProvider({ children }) {
   );
 }
 
+/** Lit la session partagée et exige que le composant soit sous AuthProvider. */
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) {

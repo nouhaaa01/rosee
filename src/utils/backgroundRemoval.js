@@ -24,6 +24,7 @@ export function isCutoutCandidateUrl(rawUrl) {
   );
 }
 
+/** Reconnaît les pixels transparents ou presque blancs typiques d'un fond de packshot. */
 function isNearWhiteBackground(r, g, b, a) {
   if (a < 24) return true;
   const max = Math.max(r, g, b);
@@ -37,6 +38,7 @@ function isNearWhiteBackground(r, g, b, a) {
   return false;
 }
 
+/** Compare un pixel au fond échantillonné tout en excluant les couleurs trop saturées du produit. */
 function isAdaptiveBgPixel(r, g, b, a, refR, refG, refB, hasRef) {
   if (isNearWhiteBackground(r, g, b, a)) return true;
   if (!hasRef) return false;
@@ -52,6 +54,7 @@ function isAdaptiveBgPixel(r, g, b, a, refR, refG, refB, hasRef) {
   return distSq <= 484 && lum >= 198 && chroma <= 20;
 }
 
+/** Repère les pixels pâles du contour qui nécessitent un adoucissement après détourage. */
 function isSoftEdgeCandidate(r, g, b, a) {
   if (a < 24) return false;
   const max = Math.max(r, g, b);
@@ -109,6 +112,10 @@ function loadCorsImage(src) {
   });
 }
 
+/**
+ * Détoure un packshot clair en ne supprimant que le fond clair connecté aux bords.
+ * Le flood-fill évite d'effacer les zones blanches fermées à l'intérieur du produit.
+ */
 function processImageCutout(src) {
   if (typeof document === 'undefined' || typeof Image === 'undefined') {
     return Promise.resolve({ src, isCutout: false, width: 1, height: 1, aspect: 1 });

@@ -8,6 +8,7 @@ export const MAKEUP_API_BASE = '/api/makeup';
 export { USD_TO_MAD_RATE };
 
 function buildQueryString(params = {}) {
+  // Écarte les filtres non renseignés pour ne transmettre que les paramètres utiles au serveur.
   const sp = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '' && value !== 'all') {

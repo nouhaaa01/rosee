@@ -8,6 +8,7 @@ export const SKINCARE_API_BASE = '/api/skincare';
 export { USD_TO_MAD_RATE };
 
 function buildQueryString(params = {}) {
+  // Même contrat de filtres que l'API make-up, appliqué au catalogue skincare.
   const sp = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '' && value !== 'all') {

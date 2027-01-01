@@ -9,6 +9,7 @@ const DEFAULT_FALLBACK_IMAGES = {
 };
 
 function slugify(value) {
+  // Stabilise les identifiants créés depuis des noms qui peuvent contenir accents et espaces.
   return String(value || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -18,6 +19,7 @@ function slugify(value) {
 }
 
 function inferModelType(universe, item) {
+  // Associe des mots-clés de l'API à un modèle 3D procédural existant.
   const text = `${item?.title || ''} ${item?.category || ''} ${(item?.tags || []).join(' ')}`.toLowerCase();
   if (universe === 'skincare') {
     if (/(gua[-_ ]?sha|roller|jade|quartz|stone)/.test(text)) return 'guasha';
@@ -42,6 +44,7 @@ function inferModelType(universe, item) {
 }
 
 function resolveOrCreateBrand(brandName, universe) {
+  // Réutilise une marque équivalente pour éviter des doublons à chaque import.
   const cleanName = String(brandName || '').trim() || 'Maison Internationale';
   const existingBrands = brandsRepo.getAll();
   const matched = existingBrands.find(
@@ -66,6 +69,7 @@ function resolveOrCreateBrand(brandName, universe) {
 }
 
 function resolveOrCreateCategory(categorySlug, universe, item) {
+  // Privilégie les catégories Rosée connues; crée une catégorie API seulement si nécessaire.
   const existingCategories = categoriesRepo.getAll();
   const text = `${item?.title || ''} ${item?.category || ''} ${(item?.tags || []).join(' ')}`.toLowerCase();
 

@@ -73,6 +73,7 @@ export function ThemeProvider({ children }) {
   );
 }
 
+/** Lit les préférences visuelles partagées par l'interface. */
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) {
